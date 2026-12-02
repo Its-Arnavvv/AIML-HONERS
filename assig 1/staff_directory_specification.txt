@@ -1,0 +1,26 @@
+Assignment 2: Object-Oriented CSV Staff Directory & CRUD Manager
+Date: 02/12/2026
+
+1. Objective
+------------
+Design and implement a menu-driven Python application that performs Create, Read, Update, and Delete (CRUD) operations on persistent staff records stored in a CSV file (`staff_records.csv`) using Python's built-in `csv`, `pathlib`, and `dataclasses` modules.
+
+2. Record Schema
+----------------
+Each row in `staff_records.csv` represents a `StaffMember` dataclass instance with the following fields:
+- emp_id     : Unique string identifier for the employee
+- name       : Full name of the employee
+- department : Assigned organizational department
+- salary     : Numeric compensation amount (validated non-negative float)
+
+3. Architecture & Core Components
+---------------------------------
+- StaffMember (Dataclass): Encapsulates employee attributes with strong type annotations.
+- StaffCSVRepository (Storage Layer):
+  * Auto-initializes `staff_records.csv` with headers via `pathlib.Path` if absent.
+  * `insert_staff(staff)` : Prevents duplicate `emp_id` entries and appends validated records.
+  * `fetch_all()`         : Loads and returns all `StaffMember` objects from disk.
+  * `find_by_id(emp_id)`  : Queries a single staff record by its unique identifier.
+  * `modify_staff(...)`   : Selectively updates name, department, or salary while preserving unchanged fields.
+  * `remove_staff(emp_id)`: Filters out matching records and rewrites the CSV file cleanly.
+- launch_cli() (Presentation Layer): Interactive console menu handling options 1–6 with tabular formatting and input validation.

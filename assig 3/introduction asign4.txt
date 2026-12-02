@@ -1,0 +1,42 @@
+PROJECT OVERVIEW: WAREHOUSE INVENTORY MANAGER
+========================================================================
+
+1. INTRODUCTION
+The Warehouse Inventory Manager is a command-line application built in 
+Python that demonstrates persistent data storage and manipulation. It 
+integrates SQLite for lightweight, serverless database management with 
+the pandas library for structured data handling and tabular reporting.
+
+2. PURPOSE
+The primary objective of this project is to implement full CRUD (Create, 
+Read, Update, Delete) operations using an Object-Oriented Programming 
+(OOP) approach. It provides a reliable way to track warehouse stock, 
+categorize items, and manage pricing without requiring an external 
+database server.
+
+3. KEY FEATURES
+- Register New Product (Create): Accepts product details, structures 
+  them into a pandas DataFrame, and appends the record to the SQLite 
+  database.
+- Show All Stock (Read): Queries the database using pandas and formats 
+  the output into a clean, readable console table.
+- Edit Product Details (Update): Verifies item existence via 
+  parameterized SQL queries and updates existing product attributes.
+- Remove Product (Delete): Safely removes discontinued or out-of-stock 
+  items from the database using their unique item code.
+- Input Validation & Error Handling: Protects the application from 
+  crashing due to duplicate primary keys or invalid data types.
+
+4. TECHNICAL ARCHITECTURE
+- Language: Python 3
+- Database Engine: SQLite3 (using context managers for safe commits)
+- Data Manipulation: pandas (DataFrame & read_sql_query)
+- Design Pattern: Object-Oriented class structure with a dictionary-based 
+  menu router.
+
+5. DATABASE SCHEMA (Table: products)
+- item_code  : INTEGER (Primary Key)
+- item_name  : TEXT
+- category   : TEXT
+- stock_qty  : INTEGER
+- unit_price : REAL

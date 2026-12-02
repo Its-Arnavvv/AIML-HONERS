@@ -1,0 +1,25 @@
+Project Archive: Multi-Gateway Payment Processing Engine
+Date: 02/12/2026
+Module: Object-Oriented Design & Design Patterns (Abstract Factory)
+
+1. Architectural Summary
+------------------------
+This system decouples client checkout workflows from concrete payment provider SDKs. Instead of hardcoding conditional branches for every gateway and payment type, execution is routed dynamically through two coordinated factory layers:
+
+  [Client CLI]
+       |
+       +--> AggregatorFactory.get_aggregator_object(gateway)
+                 |
+                 +--> Aggregator.call_get_payment_object(method, total, **creds)
+                           |
+                           +--> FactoryPaymentMethod.get_payment_object(method, **creds)
+                                     |
+                                     +--> PaymentMethod.pay(total)
+
+2. Component Breakdown
+----------------------
+- PaymentMethod (ABC): Enforces get_details() and pay(amount) across RazorpayCardPayment, RazorpayUPIPayment, StripeCardPayment, and StripeUPIPayment. Each concrete class validates its own credentials (card digit length, UPI VPA format) before authorizing a transaction.
+- FactoryPaymentMethod (ABC): Holds a class-level registry dictionary (`factory`) and provides `get_payment_object()` plus `register_method()` for runtime extensibility.
+- Aggregator (ABC): Encapsulates gateway metadata (`name`, `processing_fee`), computes gateway surcharges, and delegates payment instrument creation to its paired factory (`RazorpayFactory` or `StripeFactory`).
+- AggregatorFactory: Central registry mapping gateway keys ("stripe", "razorpay") to concrete Aggregator classes without exposing constructors to the CLI.
+- CLI Runner: Interactive console checkout loop with input validation, fee breakdown display, and structured status reporting.

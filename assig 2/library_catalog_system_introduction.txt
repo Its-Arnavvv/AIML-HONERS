@@ -1,0 +1,30 @@
+PROJECT TITLE: Library Catalog Management System (CRUD Operations with SQLite)
+
+1. OVERVIEW
+This project is a menu-driven, command-line Python application designed to manage a library's book inventory. Utilizing Python's built-in `sqlite3` module, the program provides a persistent relational database solution to store, retrieve, modify, and delete book records efficiently.
+
+2. OBJECTIVES
+- Implement Object-Oriented Programming (OOP) principles by encapsulating database logic within a dedicated `LibraryManager` class.
+- Perform full CRUD (Create, Read, Update, Delete) operations on a local SQLite database (`library_catalog.db`).
+- Ensure data integrity using primary keys (`isbn`), parameterized SQL queries to prevent SQL injection, and context managers (`with self.connection:`) for safe transaction commits.
+- Build a user-friendly, resilient terminal interface with input validation to handle invalid data types gracefully.
+
+3. DATABASE SCHEMA
+The application automatically initializes a table named `books` with the following attributes:
+- isbn (INTEGER PRIMARY KEY): Unique numeric identifier for each book.
+- title (TEXT NOT NULL): The title of the book.
+- author (TEXT NOT NULL): The author's name.
+- copies (INTEGER DEFAULT 1): Number of available copies in stock.
+- price (REAL): Retail or replacement price of the book.
+
+4. KEY FEATURES
+- Register New Book (Create): Adds a new book entry while preventing duplicate ISBNs.
+- Display Catalog (Read): Retrieves and displays all stored books in a clean, formatted tabular layout.
+- Search by ISBN (Read): Looks up and displays detailed information for a specific book using its ISBN.
+- Modify Book Info (Update): Dynamically updates specific fields (title, author, copies, or price) for an existing record without overwriting unchanged fields.
+- Remove Book (Delete): Permanently deletes a book record from the database by its ISBN.
+
+5. HOW TO RUN
+1. Ensure Python 3.x is installed on your system (no external libraries are required).
+2. Run the Python script from your terminal or IDE.
+3. Follow the on-screen menu prompts (options 1 through 6) to interact with the database.
