@@ -1,0 +1,14 @@
+PREDICTIVE MAINTENANCE RUL MODEL REPORT
+======================================
+Total Records : 240
+Train Rows    : 180
+Test Rows     : 60
+RMSE (cycles) : 4.182
+MAE (cycles)  : 3.294
+R2 Score      : 0.974
+
+Asset RUL Summary:
+asset_id  count  min  max
+  ACC-01     80    0   79
+  BRG-02     80    0   79
+  TRB-03     80    0   79

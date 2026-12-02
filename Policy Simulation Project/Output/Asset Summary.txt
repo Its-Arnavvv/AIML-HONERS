@@ -1,0 +1,8 @@
+=== Asset Summary ===
+asset_id  total_cycles  max_rms_vib  avg_temp_c  min_rul
+  ACC-01            80       4.7642       79.75        0
+  BRG-02            80       7.1243       89.78        0
+  TRB-03            80       3.5245       75.04        0
+
+=== RUL Model Metrics ===
+{'rmse': 4.182, 'mae': 3.294, 'r2': 0.974, 'train_rows': 180, 'test_rows': 60}
